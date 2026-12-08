@@ -13,8 +13,7 @@ A Python/OpenCV prototype for detecting vehicle number plates from a webcam, sav
 - Optional trusted-registration CSV lookup.
 - Export structured results to CSV and Excel (Excel is optional).
 - Clear handling for missing models, unavailable cameras, unreadable images, and OCR failures.
-- Unit tests for normalization and conservative registry decisions.
-- Unit-tested normalization and conservative registry-review rules.
+- Unit tests for normalization and conservative registry-review rules.
 
 ## Repository layout
 
