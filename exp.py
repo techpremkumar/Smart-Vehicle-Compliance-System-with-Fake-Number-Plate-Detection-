@@ -16,14 +16,11 @@ from typing import Iterable
 import cv2
 import easyocr
 
+from plate_utils import determine_status, normalize_plate
+
 
 LOGGER = logging.getLogger("plate_ocr")
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
-
-
-def normalize_plate(value: str) -> str:
-    """Keep only alphanumeric characters and normalize to uppercase."""
-    return re.sub(r"[^A-Z0-9]", "", value.upper())
 
 
 def load_registry(path: Path | None) -> set[str] | None:
