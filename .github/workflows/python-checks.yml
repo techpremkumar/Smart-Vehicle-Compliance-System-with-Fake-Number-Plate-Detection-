@@ -18,4 +18,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python sources
-        run: python -m compileall -q exp.py number_plate.py
+        run: python -m compileall -q exp.py number_plate.py plate_utils.py tests
+      - name: Run dependency-free unit tests
+        run: python -m unittest discover -s tests -v
