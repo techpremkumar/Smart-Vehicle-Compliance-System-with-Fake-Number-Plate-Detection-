@@ -15,6 +15,9 @@ class NormalizePlateTests(unittest.TestCase):
     def test_empty_input_stays_empty(self):
         self.assertEqual(normalize_plate(" -- "), "")
 
+    def test_missing_registry_value_stays_empty(self):
+        self.assertEqual(normalize_plate(None), "")
+
 
 class DetermineStatusTests(unittest.TestCase):
     def test_exact_registry_match_is_not_authenticity_claim(self):
