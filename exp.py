@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 import csv
 import logging
-import re
 import sys
 from pathlib import Path
 from typing import Iterable
@@ -63,16 +62,6 @@ def extract_plate_text(reader: easyocr.Reader, image) -> tuple[str, float]:
     return raw_text, mean_confidence
 
 
-def determine_status(plate_number: str, confidence: float, registry: set[str] | None, threshold: float) -> str:
-    if not plate_number or confidence < threshold:
-        return "UNVERIFIED"
-    if registry is None:
-        return "UNVERIFIED"
-    if plate_number in registry:
-        return "VERIFIED"
-    return "REVIEW_REQUIRED"
-
-
 def process_images(
     input_dir: Path,
     reader: easyocr.Reader,
@@ -108,8 +97,8 @@ def process_images(
                 if status == "UNVERIFIED" and not normalized
                 else "No registry supplied; manual verification required"
                 if status == "UNVERIFIED" and registry is None
-                else "Exact registry match"
-                if status == "VERIFIED"
+                else "Exact match in the supplied registry; independent verification is still required"
+                if status == "REGISTRY_MATCH"
                 else "No exact registry match; manual review required"
                 if status == "REVIEW_REQUIRED"
                 else "OCR confidence below configured threshold; manual verification required"
