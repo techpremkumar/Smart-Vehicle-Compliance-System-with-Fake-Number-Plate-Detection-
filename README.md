@@ -13,6 +13,7 @@ A Python/OpenCV prototype for detecting vehicle number plates from a webcam, sav
 - Optional trusted-registration CSV lookup.
 - Export structured results to CSV and Excel (Excel is optional).
 - Clear handling for missing models, unavailable cameras, unreadable images, and OCR failures.
+- Unit-tested normalization and conservative registry-review rules.
 
 ## Repository layout
 
@@ -23,6 +24,8 @@ A Python/OpenCV prototype for detecting vehicle number plates from a webcam, sav
 ├── plates/                                   # saved plate crops / input images
 ├── number_plate.py                           # webcam detection and capture
 ├── exp.py                                    # batch OCR and compliance checks
+├── plate_utils.py                            # dependency-free normalization and status rules
+├── tests/test_plate_utils.py                  # unit tests
 ├── requirements.txt
 └── README.md
 ```
@@ -89,7 +92,7 @@ The registry is a user-provided reference dataset, not a live government databas
 
 | Status | Meaning |
 |---|---|
-| `VERIFIED` | Normalized OCR text exactly matches a row in the supplied registry |
+| `REGISTRY_MATCH` | Normalized OCR text exactly matches a row in the supplied registry; this is not proof of authenticity |
 | `REVIEW_REQUIRED` | OCR produced text, but no exact match was found in the supplied registry |
 | `UNVERIFIED` | No registry was supplied or OCR could not confidently read a plate |
 | `ERROR` | An image could not be read or processed |
@@ -115,6 +118,7 @@ Paths can be passed with command-line arguments; no developer-specific absolute 
 3. Add a review workflow for low-confidence OCR and registry mismatches.
 4. Add tests with representative images and mocked camera/OCR dependencies.
 5. Integrate only an authorized, reliable registration data source before making compliance claims.
+6. Keep automated test coverage around parsing, OCR thresholds, registry lookups, and error paths.
 
 ## Responsible use
 
