@@ -19,7 +19,7 @@ A Python/OpenCV prototype for detecting vehicle number plates from a webcam, sav
 ```text
 .
 ├── model/
-│   └── haarcascade_russian_plate_number.xml  # provide this file locally
+│   └── haarcascade_russian_plate_number.xml  # bundled OpenCV cascade
 ├── plates/                                   # saved plate crops / input images
 ├── number_plate.py                           # webcam detection and capture
 ├── exp.py                                    # batch OCR and compliance checks
@@ -31,7 +31,7 @@ A Python/OpenCV prototype for detecting vehicle number plates from a webcam, sav
 
 - Python 3.10 or newer
 - A working webcam for live capture
-- The Haar cascade XML file at `model/haarcascade_russian_plate_number.xml`
+- The bundled Haar cascade XML file at `model/haarcascade_russian_plate_number.xml`
 - EasyOCR model weights are downloaded by EasyOCR on first use and may require an internet connection.
 
 Install dependencies:
