@@ -14,9 +14,6 @@ import cv2
 
 
 LOGGER = logging.getLogger("number_plate")
-SUPPORTED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
-
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--camera", type=int, default=0, help="Camera device index (default: 0)")
