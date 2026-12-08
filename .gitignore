@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime outputs and local data
+results/
+plates/*
+!plates/.gitkeep
+data/
+*.log
+
+# Local model weights and large artifacts
+model/*.pth
+model/*.pt
+model/*.onnx
